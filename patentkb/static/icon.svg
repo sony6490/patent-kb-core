@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141821"/>
+      <stop offset="100%" stop-color="#1e2430"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  
+  <!-- App Background -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)" stroke="#3b82f6" stroke-width="8" stroke-opacity="0.8"/>
+  
+  <!-- Patent Book / Documentation Shield -->
+  <g transform="translate(0, -10)">
+    <!-- Left Page -->
+    <path d="M 120 160 Q 240 180 246 330 L 120 310 Z" fill="#242832" stroke="#4f8cff" stroke-width="8" stroke-linejoin="round"/>
+    <line x1="145" y1="205" x2="220" y2="215" stroke="#9aa3b2" stroke-width="6" stroke-linecap="round"/>
+    <line x1="145" y1="240" x2="220" y2="250" stroke="#9aa3b2" stroke-width="6" stroke-linecap="round"/>
+    <line x1="145" y1="275" x2="200" y2="285" stroke="#9aa3b2" stroke-width="6" stroke-linecap="round"/>
+    
+    <!-- Right Page -->
+    <path d="M 392 160 Q 272 180 266 330 L 392 310 Z" fill="#242832" stroke="#4f8cff" stroke-width="8" stroke-linejoin="round"/>
+    <line x1="367" y1="205" x2="292" y2="215" stroke="#9aa3b2" stroke-width="6" stroke-linecap="round"/>
+    <line x1="367" y1="240" x2="292" y2="250" stroke="#9aa3b2" stroke-width="6" stroke-linecap="round"/>
+    <line x1="367" y1="275" x2="312" y2="285" stroke="#9aa3b2" stroke-width="6" stroke-linecap="round"/>
+    
+    <!-- Book Spine Glow -->
+    <path d="M 246 330 Q 256 334 266 330 L 266 182 Q 256 186 246 182 Z" fill="#4f8cff" opacity="0.9"/>
+  </g>
+  
+  <!-- Foreground Magnifier & Search Spark -->
+  <g filter="url(#glow)">
+    <circle cx="330" cy="330" r="76" fill="#1e293b" stroke="url(#accentGrad)" stroke-width="12"/>
+    <line x1="384" y1="384" x2="440" y2="440" stroke="url(#accentGrad)" stroke-width="18" stroke-linecap="round"/>
+    <!-- Spark / Insight -->
+    <polygon points="330,305 336,324 355,330 336,336 330,355 324,336 305,330 324,324" fill="#60a5fa"/>
+  </g>
+</svg>

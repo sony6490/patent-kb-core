@@ -1,0 +1,42 @@
+[project]
+name = "patent-kb-core"
+version = "0.1.0"
+description = "Local-first Knowledge Base & Hybrid Retrieval Engine (SQLite FTS5 + BGE-small ONNX + MCP Server)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "patent-admin" }
+]
+keywords = ["patent", "knowledge-base", "fts5", "hybrid-search", "bge", "onnx", "mcp", "pwa"]
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
+    "openai>=1.55",
+    "jieba>=0.42",
+    "python-docx>=1.1",
+    "openpyxl>=3.1",
+    "python-pptx>=1.0",
+    "pymupdf>=1.24",
+    "onnxruntime>=1.18.0",
+    "tokenizers>=0.19.0",
+    "numpy>=1.26.0",
+    "rapidocr-onnxruntime>=1.4.4",
+]
+
+[project.scripts]
+patentkb = "patentkb.main:run"
+patentkb-mcp = "patentkb.mcp:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["patentkb"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.0",
+    "httpx>=0.27.0",
+]
